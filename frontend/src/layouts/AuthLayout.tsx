@@ -1,4 +1,5 @@
 import { Outlet } from "react-router-dom";
+import { Toaster} from "sonner" // Importa Toaster desde sonner para notificaciones tipo toast
 
 export default function AuthLayout() {
     return (
@@ -11,7 +12,8 @@ export default function AuthLayout() {
                 </div>
             </div>
         </div>
-        
+
+        <Toaster position="top-right"/>
     </>
     )
 }

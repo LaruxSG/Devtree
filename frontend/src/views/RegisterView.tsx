@@ -1,10 +1,14 @@
-import { Link } from "react-router-dom";
-import { useForm } from "react-hook-form"
-import ErrorsMessage from "../components/ErrorMessage";
+import { Link } from "react-router-dom" // Importa Link desde react-router-dom
+import { useForm } from "react-hook-form" // Importa useForm desde react-hook-form
+import { isAxiosError } from "axios"; // Importa axios e isAxiosError desde axios
+import { toast } from "sonner" // Importa Toast desde sonner para notificaciones tipo toast
+import type { RegisterFrom } from "../types/index" // Importa el tipo RegisterFrom desde types
+import ErrorsMessage from "../components/ErrorMessage"; // Importa el componente ErrorsMessage
+import api from "../config/axios"; // Importa la instancia de axios configurada
 
 export default function RegisterView() {
 
-    const initialValues = {
+    const initialValues : RegisterFrom = {
         name: '',
         email: '',
         handle: '',
@@ -12,12 +16,20 @@ export default function RegisterView() {
         password_confirmation: ''
     }
 
-    const { register, watch, handleSubmit, formState: { errors } } = useForm({defaultValues : initialValues})
+    const { register, watch, reset, handleSubmit, formState: { errors } } = useForm({defaultValues : initialValues})
 
     const password = watch("password")
 
-    const handleRegister = () => {
-        console.log("desde Handles")
+    const handleRegister = async (formData : RegisterFrom) => {
+        try {
+          const {data} = await api.post(`/auth/register`, formData)
+          toast.success(data)
+          reset()
+        } catch (error) {
+          if (isAxiosError(error) && error.response ) {
+            toast.error(error.response.data.error)
+          }
+        }
     }
 
   return (
