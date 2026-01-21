@@ -9,6 +9,7 @@ import User from "../models/User"
 // Importar la función para hashear contraseñas y verificar contraseñas
 import { checkPassword } from "../utils/auth" //verificar
 import { hashPassword } from "../utils/auth" // hashear
+import { generateJWT } from "../utils/jwt"
 
 // Crear cuenta de usuario con esta función nos aseguramos que no se repitan correos ni handles
 export const createrAccount =  async (req: Request, res: Response) =>{
@@ -58,5 +59,9 @@ export const login = async (req: Request, res: Response) =>{
         const error = new Error('La contraseña es incorrecta')
         return res.status(401).json({ error: error.message })
     }
-    res.send('Autentificado...')
+
+    const token = generateJWT({ id: user._id })
+
+    res.send(token)
+
 }
